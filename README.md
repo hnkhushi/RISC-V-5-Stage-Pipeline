@@ -26,6 +26,9 @@ A 32-bit RISC-V processor implemented in Verilog using a five-stage pipeline for
 
 ## Verification
 
+41/41 selected RV32UI tests from riscv-tests pass in Vivado simulation.
+Excluded: fence_i, ma_data.
+
 A self-checking regression passed tests for instruction results, register writes, memory stores, forwarding, stalling, and flushing. Coverage includes signed/unsigned comparisons, backward loops, jump return addresses, and suppression of wrong-path operations.
 
 A signed bubble-sort application is included to demonstrate loads, stores, comparisons, loops, and hazard handling together.
@@ -38,3 +41,15 @@ Expected output: -18, -5, 0, 3, 7, 12, 23, 45
 The bubble-sort testbench checks the sorted array through memory readback and reports execution cycles, stalls, redirects, and CPI.
 
 ![Bubble_Sort_Result](images/bubble_sort_tcl.jpg)
+
+## FPGA implementation
+
+| Metric | Value |
+|---|---|
+| Clock constraint | 100 MHz |
+| WNS / WHS | +0.209 ns / +0.108 ns |
+| LUTs (logic / memory) | 1,945 (1,433 / 512) |
+| Flip-flops | 1,593 |
+| BRAM / DSP | 0 / 0 |
+
+Critical path: EX/MEM rd → forwarding → branch compare → flush → ID/EX clock enable
